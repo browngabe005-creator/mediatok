@@ -280,3 +280,81 @@ button:active,[role="button"]:active{transform:scale(.975)}
 @media(prefers-reduced-motion:reduce){
   .pf .pf-right-zone>*{animation:none!important}
 }
+
+/* Shared motion language for the rest of MediaTok */
+.layout:not(.pf-page) .main,
+.pp-app .pp-page-shell{
+  animation:mt-page-arrive .46s var(--mt-ease) both;
+}
+@keyframes mt-page-arrive{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.topnav .navbtn,.top .navbtn,.mobile-menu-trigger,.topright button{
+  position:relative;
+  transition:color .2s var(--mt-ease),background .2s var(--mt-ease),transform .2s var(--mt-ease),opacity .2s var(--mt-ease)!important;
+}
+.topnav .navbtn:hover,.top .navbtn:hover{transform:translateY(-1px)!important}
+.topnav .navbtn:after,.top .navbtn:after{
+  content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;
+  border-radius:2px;background:currentColor;opacity:0;transform:scaleX(.45);
+  transition:opacity .22s var(--mt-ease),transform .22s var(--mt-ease);
+}
+.topnav .navbtn.active:after,.top .navbtn.active:after{opacity:.75;transform:scaleX(1)}
+.layout:not(.pf-page) :is(.media-tile,.niche-card,.result,.rated-item,.mt-list-summary),
+.pp-app :is(.niche-art,.pp-library-art,.mt-list-summary){
+  transform:translateZ(0);
+  transition:transform .28s var(--mt-ease),box-shadow .28s var(--mt-ease),border-color .28s var(--mt-ease),filter .28s var(--mt-ease)!important;
+}
+@media(hover:hover){
+  .layout:not(.pf-page) :is(.media-tile,.niche-card,.result,.rated-item,.mt-list-summary):hover,
+  .pp-app :is(.niche-art,.pp-library-art,.mt-list-summary):hover{
+    transform:translateY(-4px)!important;
+    box-shadow:0 12px 28px rgba(0,0,0,.18)!important;
+    filter:brightness(1.035);
+  }
+  .layout:not(.pf-page) :is(.media-tile,.niche-card,.result,.rated-item) img,
+  .pp-app :is(.niche-art,.pp-library-art) img{
+    transition:transform .45s var(--mt-ease),filter .35s var(--mt-ease)!important;
+  }
+  .layout:not(.pf-page) :is(.media-tile,.niche-card,.result,.rated-item):hover img,
+  .pp-app :is(.niche-art,.pp-library-art):hover img{
+    transform:scale(1.035);
+  }
+}
+.layout:not(.pf-page) .main :is(.media-tile,.niche-card,.result,.rated-item){
+  animation:mt-card-arrive .42s var(--mt-ease) both;
+}
+.layout:not(.pf-page) .main :is(.media-tile,.niche-card,.result,.rated-item):nth-child(2){animation-delay:35ms}
+.layout:not(.pf-page) .main :is(.media-tile,.niche-card,.result,.rated-item):nth-child(3){animation-delay:70ms}
+.layout:not(.pf-page) .main :is(.media-tile,.niche-card,.result,.rated-item):nth-child(4){animation-delay:105ms}
+.layout:not(.pf-page) .main :is(.media-tile,.niche-card,.result,.rated-item):nth-child(5){animation-delay:140ms}
+.layout:not(.pf-page) .main :is(.media-tile,.niche-card,.result,.rated-item):nth-child(6){animation-delay:175ms}
+@keyframes mt-card-arrive{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.media-detail-modal,.mt-media-pop{
+  animation:mt-modal-arrive .3s var(--mt-ease) both;
+  transform-origin:50% 45%;
+}
+.mt-media-pop-back,.modal-backdrop{
+  animation:mt-backdrop-arrive .24s ease-out both;
+}
+@keyframes mt-modal-arrive{
+  from{opacity:0;transform:translateY(13px) scale(.975);filter:blur(2px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@keyframes mt-backdrop-arrive{from{opacity:0}to{opacity:1}}
+.toast{animation:mt-toast-arrive .28s var(--mt-ease) both}
+@keyframes mt-toast-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+:where(.btn,.textbtn,.navbtn,.pf-tab,.pf-fchip,.mt-current-item):disabled{
+  cursor:not-allowed;filter:saturate(.65);opacity:.58;
+}
+@media(prefers-reduced-motion:reduce){
+  .layout:not(.pf-page) .main,.pp-app .pp-page-shell,
+  .layout:not(.pf-page) .main :is(.media-tile,.niche-card,.result,.rated-item),
+  .media-detail-modal,.mt-media-pop,.mt-media-pop-back,.modal-backdrop,.toast{
+    animation:none!important;
+  }
+}
