@@ -334,27 +334,23 @@ button:active,[role="button"]:active{transform:scale(.975)}
   from{opacity:0;transform:translateY(9px)}
   to{opacity:1;transform:translateY(0)}
 }
-.media-detail-modal,.mt-media-pop{
+.media-detail-modal{
   animation:mt-modal-arrive .3s var(--mt-ease) both;
   transform-origin:50% 45%;
 }
-.mt-media-pop-back,.modal-backdrop{
-  animation:mt-backdrop-arrive .24s ease-out both;
-}
+.modal-backdrop{animation:mt-backdrop-arrive .24s ease-out both;}
 @keyframes mt-modal-arrive{
   from{opacity:0;transform:translateY(13px) scale(.975);filter:blur(2px)}
   to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
 }
 @keyframes mt-backdrop-arrive{from{opacity:0}to{opacity:1}}
-.toast{animation:mt-toast-arrive .28s var(--mt-ease) both}
-@keyframes mt-toast-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 :where(.btn,.textbtn,.navbtn,.pf-tab,.pf-fchip,.mt-current-item):disabled{
   cursor:not-allowed;filter:saturate(.65);opacity:.58;
 }
 @media(prefers-reduced-motion:reduce){
   .layout:not(.pf-page) .main,.pp-app .pp-page-shell,
   .layout:not(.pf-page) .main :is(.media-tile,.niche-card,.result,.rated-item),
-  .media-detail-modal,.mt-media-pop,.mt-media-pop-back,.modal-backdrop,.toast{
+  .media-detail-modal,.modal-backdrop{
     animation:none!important;
   }
 }
