@@ -214,3 +214,69 @@ button:active,[role="button"]:active{transform:scale(.975)}
     transition-duration:.01ms!important;scroll-behavior:auto!important;
   }
 }
+
+/* Cascade and theme integration: this stylesheet is intentionally loaded last. */
+.pf.pf-profile-grid{
+  --surface:#20242a;
+  --surface-raised:#252a31;
+  --ink:#edf0f3;
+  --muted:#a0a7b0;
+  --line:rgba(255,255,255,.105);
+  --soft:#292f37;
+  --bg:#191c21;
+  --accent:var(--pa,#aeb4bd);
+  --shadow:0 10px 30px rgba(0,0,0,.16);
+}
+.pf .pf-profile-rail,.pf .pf-current-panel,.pf .pf-global-activity,
+.pf .pf-sec,.pf .pf-pass,.pf .pf-counts-strip{
+  color:var(--ink)!important;
+  background-color:var(--surface)!important;
+  border-color:var(--line)!important;
+}
+.pf .pf-sec :is(h1,h2,h3,h4,b,strong,.pf-head,.pf-head span),
+.pf .pf-profile-rail :is(h1,h2,h3,h4,b,strong),
+.pf .pf-current-panel :is(h1,h2,h3,h4,b,strong),
+.pf .pf-global-activity :is(h1,h2,h3,h4,b,strong,.activity-user,.activity-title){
+  color:var(--ink)!important;
+}
+.pf .pf-sec :is(p,small,label,.muted,.pf-meta,.pf-subtitle),
+.pf .pf-profile-rail :is(p,small,.muted),
+.pf .pf-current-panel :is(p,small,.muted),
+.pf .pf-global-activity :is(p,small,.activity-meta,.activity-time,.activity-note){
+  color:var(--muted)!important;
+}
+.pf .pf-current-item{color:var(--ink)!important;border-color:var(--line)!important}
+.pf .pf-current-item:hover{background:var(--soft)!important}
+.pf .pf-current-copy strong{color:var(--ink)!important}
+.pf .pf-current-copy small{color:var(--muted)!important}
+.pf .pf-global-activity .activity{color:var(--ink)!important;border-color:var(--line)!important}
+.pf .pf-global-activity .activity-cover{background:var(--soft)!important}
+.pf .pf-sec .pf-frame{background:var(--soft)!important}
+.pf .pf-sec .textbtn,.pf .pf-global-activity .textbtn{color:#c4cbd3!important}
+.pf .pf-sec .btn.light{background:#2b3037!important;color:#eef0f2!important;border-color:var(--line)!important}
+.pf .pf-sec input,.pf .pf-sec textarea,.pf .pf-sec select,
+.pf .pf-current-panel input,.pf .pf-current-panel select{
+  background:#252a31!important;color:#edf0f3!important;border-color:var(--line)!important;
+}
+.pf .pf-sec .pf-dex{background:#252a31!important;border-color:var(--line)!important}
+.pf .pf-sec .pf-dex.on{background:#303741!important}
+.pf .pf-right-zone{min-width:0!important}
+.pf .pf-right-zone>*{min-width:0!important;animation:mt-profile-rise .58s var(--mt-ease) both}
+.pf .pf-right-zone>*:nth-child(2){animation-delay:90ms}
+.pf .pf-right-zone>*:nth-child(3){animation-delay:150ms}
+.pf .pf-top-tabs .pf-tab{position:relative;overflow:hidden}
+.pf .pf-top-tabs .pf-tab:after{
+  content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;
+  border-radius:2px;background:currentColor;opacity:0;transform:scaleX(.35);
+  transition:transform .24s var(--mt-ease),opacity .24s var(--mt-ease);
+}
+.pf .pf-top-tabs .pf-tab.active:after{opacity:.72;transform:scaleX(1)}
+.pf .pf-showrow .pf-slot{border:1px dashed rgba(255,255,255,.16)!important;background:#242930!important}
+.pf .pf-showrow .pf-slot:hover{border-color:rgba(255,255,255,.32)!important;background:#2b3139!important}
+@media(max-width:900px){
+  .pf.pf-profile-grid{grid-template-columns:minmax(0,1fr)!important}
+  .pf .pf-right-zone{grid-column:1!important;grid-row:auto!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .pf .pf-right-zone>*{animation:none!important}
+}
